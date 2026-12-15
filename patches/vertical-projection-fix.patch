@@ -1,0 +1,13 @@
+--- a/proxy/d3d9proxy.cpp
++++ b/proxy/d3d9proxy.cpp
+@@ -1454,8 +1454,8 @@
+ 		vr::VRTextureBounds_t bounds;
+ 		bounds.uMin = (g_tan[e][0] / h + 1) * 0.5f;
+ 		bounds.uMax = (g_tan[e][1] / h + 1) * 0.5f;
+-		bounds.vMin = (g_tan[e][2] / h + 1) * 0.5f;
+-		bounds.vMax = (g_tan[e][3] / h + 1) * 0.5f;
++		bounds.vMin = (1.0f - g_tan[e][3] / h) * 0.5f;
++		bounds.vMax = (1.0f - g_tan[e][2] / h) * 0.5f;
+ 		vr::VRTextureWithPose_t tex = {};
+ 		tex.handle = submitTex[e];
+ 		tex.eType = vr::TextureType_DirectX;
